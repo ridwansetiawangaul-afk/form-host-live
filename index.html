@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Host Live Streaming</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Animasi halus saat elemen kondisional muncul */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen py-6 px-3 sm:px-6 lg:px-8">
+
+    <div class="max-w-2xl mx-auto">
+        <!-- Header & Informasi Lowongan -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-5">
+            <div class="bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-6 text-white">
+                <span class="inline-block bg-white/20 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                    Lowongan Kerja On-Site • Sukabumi
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Formulir Pendaftaran Host Live Streaming</h1>
+                <p class="text-indigo-100 text-sm mt-2">
+                    Jl. Jembatan Merah, Baros, Kota Sukabumi, Jawa Barat
+                </p>
+            </div>
+            
+            <div class="p-6 space-y-4 text-sm text-slate-600 leading-relaxed">
+                <p class="font-medium text-slate-800">
+                    Mohon baca sampai selesai sebelum mendaftar. Kami mencari Host Live Streaming yang serius ingin bekerja dan menjadikan pekerjaan ini prioritas utama.
+                </p>
+                
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                    <p class="font-semibold text-amber-900 mb-2">⚠️ Lowongan ini tidak cocok untuk Anda jika:</p>
+                    <ul class="list-disc list-inside space-y-1 text-amber-800">
+                        <li>Memiliki pekerjaan lain atau sampingan yang jadwalnya mengikat</li>
+                        <li>Berencana berangkat ke luar negeri, mengikuti tes/pelatihan kerja ke luar negeri, kuliah, atau pindah kota dalam 6 bulan ke depan</li>
+                        <li>Tidak bisa mengikuti jadwal shift</li>
+                    </ul>
+                </div>
+
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 text-indigo-900">
+                    <p><strong>Persiapan sebelum mengisi:</strong> Siapkan <strong>CV terbaru</strong> (PDF/JPG/DOC) dan <strong>link video perkenalan</strong> 1–2 menit di YouTube. Berkas yang tidak lengkap tidak kami proses.</p>
+                </div>
+                <p class="text-xs text-rose-500 font-medium">* Wajib diisi</p>
+            </div>
+        </div>
+
+        <!-- Formulir Utama -->
+        <form id="applicationForm" class="space-y-5">
+            
+            <!-- BAGIAN 1: Data Diri -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+                <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">1. Data Diri</h2>
+                
+                <div>
+                    <label for="nama" class="block text-sm font-medium text-slate-700 mb-1.5">1. Nama lengkap <span class="text-rose-500">*</span></label>
+                    <input type="text" id="nama" name="nama" required placeholder="Masukkan nama lengkap Anda"
+                        class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="usia" class="block text-sm font-medium text-slate-700 mb-1.5">2. Usia (tahun) <span class="text-rose-500">*</span></label>
+                        <input type="number" id="usia" name="usia" required min="16" max="60" placeholder="Contoh: 22"
+                            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition">
+                    </div>
+                    <div>
+                        <label for="whatsapp" class="block text-sm font-medium text-slate-700 mb-1.5">4. Nomor WhatsApp aktif <span class="text-rose-500">*</span></label>
+                        <input type="tel" id="whatsapp" name="whatsapp" required placeholder="Contoh: 081234567890"
+                            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="domisili" class="block text-sm font-medium text-slate-700 mb-1.5">3. Domisili <span class="text-rose-500">*</span></label>
+                    <input type="text" id="domisili" name="domisili" required placeholder="Contoh: Baros, Kota Sukabumi"
+                        class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">5. Pendidikan terakhir <span class="text-rose-500">*</span></label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="pendidikan" value="SMA/SMK" required class="accent-indigo-600">
+                            <span class="text-sm">SMA/SMK</span>
+                        </label>
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="pendidikan" value="Diploma" class="accent-indigo-600">
+                            <span class="text-sm">Diploma</span>
+                        </label>
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="pendidikan" value="Sarjana" class="accent-indigo-600">
+                            <span class="text-sm">Sarjana</span>
+                        </label>
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="pendidikan" value="Lainnya" class="accent-indigo-600">
+                            <span class="text-sm">Lainnya</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="status" class="block text-sm font-medium text-slate-700 mb-1.5">6. Status saat ini <span class="text-rose-500">*</span></label>
+                    <select id="status" name="status" required
+                        class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition">
+                        <option value="" disabled selected>Pilih status saat ini...</option>
+                        <option value="Bekerja">Bekerja</option>
+                        <option value="Mahasiswa">Mahasiswa</option>
+                        <option value="Belum bekerja">Belum bekerja</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- BAGIAN 2: Komitmen & Ketersediaan -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+                <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">2. Komitmen & Ketersediaan</h2>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">7. Apakah saat ini Anda memiliki pekerjaan lain, usaha, atau sampingan? <span class="text-rose-500">*</span></label>
+                    <div class="flex gap-3">
+                        <label class="flex-1 flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="pekerjaanLain" value="Ya" required class="accent-indigo-600">
+                            <span class="text-sm">Ya</span>
+                        </label>
+                        <label class="flex-1 flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="pekerjaanLain" value="Tidak" class="accent-indigo-600">
+                            <span class="text-sm">Tidak</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pertanyaan 8 (Kondisional) -->
+                <div id="detailPekerjaanWrapper" class="hidden fade-in">
+                    <label for="detailPekerjaan" class="block text-sm font-medium text-slate-700 mb-1.5">8. Jika ya, sebutkan pekerjaan lain, usaha, atau sampingan Anda</label>
+                    <input type="text" id="detailPekerjaan" name="detailPekerjaan" placeholder="Jelaskan secara singkat..."
+                        class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">9. Dalam beberapa bulan ke depan, apakah Anda punya rencana tes/berangkat kerja atau magang ke luar negeri, kuliah, atau pindah kota? <span class="text-rose-500">*</span></label>
+                    <div class="flex gap-3">
+                        <label class="flex-1 flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="rencanaPergi" value="Ya" required class="accent-indigo-600">
+                            <span class="text-sm">Ya</span>
+                        </label>
+                        <label class="flex-1 flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="rencanaPergi" value="Tidak" class="accent-indigo-600">
+                            <span class="text-sm">Tidak</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">15. Bersedia bekerja sistem shift? <span class="text-rose-500">*</span></label>
+                    <div class="flex gap-3">
+                        <label class="flex-1 flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="bersediaShift" value="Ya" required class="accent-indigo-600">
+                            <span class="text-sm">Ya</span>
+                        </label>
+                        <label class="flex-1 flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="bersediaShift" value="Tidak" class="accent-indigo-600">
+                            <span class="text-sm">Tidak</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">16. Bersedia bekerja on-site? <span class="text-rose-500">*</span></label>
+                    <div class="flex gap-3">
+                        <label class="flex-1 flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="bersediaOnsite" value="Ya" required class="accent-indigo-600">
+                            <span class="text-sm">Ya</span>
+                        </label>
+                        <label class="flex-1 flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="bersediaOnsite" value="Tidak" class="accent-indigo-600">
+                            <span class="text-sm">Tidak</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">17. Kapan dapat mulai bekerja? <span class="text-rose-500">*</span></label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="mulaiKerja" value="Segera" required class="accent-indigo-600">
+                            <span class="text-sm">Segera</span>
+                        </label>
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="mulaiKerja" value="1 minggu" class="accent-indigo-600">
+                            <span class="text-sm">1 minggu</span>
+                        </label>
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="mulaiKerja" value="2 minggu" class="accent-indigo-600">
+                            <span class="text-sm">2 minggu</span>
+                        </label>
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="mulaiKerja" value="1 bulan" class="accent-indigo-600">
+                            <span class="text-sm">1 bulan</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN 3: Pengalaman & Kemampuan -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+                <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">3. Pengalaman & Kemampuan</h2>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">10. Apakah Anda pernah menjadi Host Live Streaming? <span class="text-rose-500">*</span></label>
+                    <div class="flex gap-3">
+                        <label class="flex-1 flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="pernahHost" value="Ya" required class="accent-indigo-600">
+                            <span class="text-sm">Ya</span>
+                        </label>
+                        <label class="flex-1 flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="pernahHost" value="Tidak" class="accent-indigo-600">
+                            <span class="text-sm">Tidak</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pertanyaan 11 (Kondisional) -->
+                <div id="platformWrapper" class="hidden fade-in">
+                    <label class="block text-sm font-medium text-slate-700 mb-2">11. Jika pernah, platform apa yang digunakan? (boleh pilih lebih dari satu)</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="checkbox" name="platform" value="TikTok Live" class="accent-indigo-600 rounded">
+                            <span class="text-sm">TikTok Live</span>
+                        </label>
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="checkbox" name="platform" value="Shopee Live" class="accent-indigo-600 rounded">
+                            <span class="text-sm">Shopee Live</span>
+                        </label>
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="checkbox" name="platform" value="Instagram Live" class="accent-indigo-600 rounded">
+                            <span class="text-sm">Instagram Live</span>
+                        </label>
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="checkbox" name="platform" value="Lainnya" class="accent-indigo-600 rounded">
+                            <span class="text-sm">Lainnya</span>
+                        </label>
+                    </div>
+                    <div class="mt-3">
+                        <label for="namaAkun" class="block text-sm font-medium text-slate-700 mb-1.5">Nama Akun / Username Host Live <span class="text-rose-500">*</span></label>
+                        <input type="text" id="namaAkun" name="namaAkun" minlength="3" placeholder="Contoh: @username_tiktok / nama toko shopee"
+                            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">12. Apakah Anda percaya diri berbicara di depan kamera? <span class="text-rose-500">*</span></label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="percayaDiri" value="Sangat percaya diri" required class="accent-indigo-600">
+                            <span class="text-sm">Sangat percaya diri</span>
+                        </label>
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="percayaDiri" value="Cukup percaya diri" class="accent-indigo-600">
+                            <span class="text-sm">Cukup percaya diri</span>
+                        </label>
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="percayaDiri" value="Kurang percaya diri" class="accent-indigo-600">
+                            <span class="text-sm">Kurang percaya diri</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">13. Apakah Anda mampu mempromosikan produk dan menjelaskan keunggulannya? <span class="text-rose-500">*</span></label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="mampuPromosi" value="Ya" required class="accent-indigo-600">
+                            <span class="text-sm">Ya</span>
+                        </label>
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="mampuPromosi" value="Cukup mampu" class="accent-indigo-600">
+                            <span class="text-sm">Cukup mampu</span>
+                        </label>
+                        <label class="flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="mampuPromosi" value="Belum mampu" class="accent-indigo-600">
+                            <span class="text-sm">Belum mampu</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">14. Apakah Anda memiliki pengalaman di bidang sales, marketing, atau content creator? <span class="text-rose-500">*</span></label>
+                    <div class="flex gap-3">
+                        <label class="flex-1 flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="pengalamanSales" value="Ya" required class="accent-indigo-600">
+                            <span class="text-sm">Ya</span>
+                        </label>
+                        <label class="flex-1 flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="pengalamanSales" value="Tidak" class="accent-indigo-600">
+                            <span class="text-sm">Tidak</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN 4: Kesehatan -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+                <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">4. Informasi Kesehatan</h2>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">18. Apakah terdapat kondisi kesehatan tertentu yang perlu dipertimbangkan dalam pelaksanaan pekerjaan? <span class="text-rose-500">*</span></label>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-3 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="kondisiKesehatan" value="Tidak ada" required class="accent-indigo-600">
+                            <span class="text-sm">Tidak ada</span>
+                        </label>
+                        <label class="flex items-center gap-3 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="kondisiKesehatan" value="Ada, tetapi tidak memengaruhi pekerjaan" class="accent-indigo-600">
+                            <span class="text-sm">Ada, tetapi tidak memengaruhi pekerjaan</span>
+                        </label>
+                        <label class="flex items-center gap-3 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="kondisiKesehatan" value="Ada dan memerlukan penyesuaian pekerjaan" class="accent-indigo-600">
+                            <span class="text-sm">Ada dan memerlukan penyesuaian pekerjaan</span>
+                        </label>
+                        <label class="flex items-center gap-3 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="kondisiKesehatan" value="Memilih menyampaikan secara pribadi kepada HRD" class="accent-indigo-600">
+                            <span class="text-sm">Memilih menyampaikan secara pribadi kepada HRD</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">19. Apakah Anda mempunyai penyakit bawaan? <span class="text-rose-500">*</span></label>
+                    <div class="flex gap-3">
+                        <label class="flex-1 flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="penyakitBawaan" value="Tidak ada" required class="accent-indigo-600">
+                            <span class="text-sm">Tidak ada</span>
+                        </label>
+                        <label class="flex-1 flex items-center gap-2 border border-slate-200 rounded-xl p-3 cursor-pointer hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                            <input type="radio" name="penyakitBawaan" value="Ada" class="accent-indigo-600">
+                            <span class="text-sm">Ada</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pertanyaan 19b (Kondisional) -->
+                <div id="detailPenyakitWrapper" class="hidden fade-in">
+                    <label for="detailPenyakit" class="block text-sm font-medium text-slate-700 mb-1.5">Sebutkan nama penyakit bawaan Anda <span class="text-rose-500">*</span></label>
+                    <input type="text" id="detailPenyakit" name="detailPenyakit" minlength="3" placeholder="Contoh: Asma, Maag kronis, dll."
+                        class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition">
+                </div>
+            </div>
+
+            <!-- BAGIAN 5: Berkas & Motivasi -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+                <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">5. Berkas & Motivasi</h2>
+
+                <div>
+                    <label for="linkVideo" class="block text-sm font-medium text-slate-700 mb-1.5">20. Link YouTube Video Perkenalan (1–2 menit)</label>
+                    <input type="url" id="linkVideo" name="linkVideo" placeholder="https://youtube.com/... atau https://youtu.be/..."
+                        class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition">
+                    <p class="text-xs text-slate-500 mt-1.5">Berisi nama, domisili, alasan tertarik, dan simulasi singkat promosi produk. Jika ada kendala bisa kirim ke WA <strong>085722948500</strong> (maks. 24 jam setelah daftar).</p>
+                </div>
+
+                <div>
+                    <label for="alasanTertarik" class="block text-sm font-medium text-slate-700 mb-1.5">21. Mengapa Anda tertarik menjadi Host Live Streaming? <span class="text-rose-500">*</span></label>
+                    <textarea id="alasanTertarik" name="alasanTertarik" rows="3" required minlength="10" placeholder="Ceritakan alasan Anda secara singkat dan jelas..."
+                        class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition"></textarea>
+                </div>
+
+                <div>
+                    <label for="sumberInfo" class="block text-sm font-medium text-slate-700 mb-1.5">22. Dari mana Anda mendapatkan informasi lowongan ini? <span class="text-rose-500">*</span></label>
+                    <input type="text" id="sumberInfo" name="sumberInfo" required placeholder="Contoh: Instagram, TikTok, WhatsApp, Teman, dll."
+                        class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition">
+                </div>
+
+                <div>
+                    <label for="cvFile" class="block text-sm font-medium text-slate-700 mb-1.5">23. Upload CV Terbaru <span class="text-rose-500">*</span></label>
+                    <input type="file" id="cvFile" name="cvFile" required accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                        class="w-full text-sm text-slate-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 border border-slate-300 rounded-xl p-1.5 cursor-pointer">
+                    <p class="text-xs text-slate-500 mt-1.5">Format: PDF, DOC, DOCX, JPG, atau PNG (Maks. 5 MB).</p>
+                </div>
+            </div>
+
+            <!-- BAGIAN 6: Persetujuan -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <h2 class="text-lg font-bold text-slate-900 mb-3">24. Pernyataan Persetujuan <span class="text-rose-500">*</span></h2>
+                <label class="flex items-start gap-3 cursor-pointer p-3 rounded-xl border border-slate-200 hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 transition">
+                    <input type="checkbox" id="persetujuan" name="persetujuan" required class="mt-1 accent-indigo-600 h-4 w-4 rounded">
+                    <span class="text-sm text-slate-700 leading-relaxed">
+                        Saya menyatakan bahwa seluruh informasi yang diberikan adalah benar dan bersedia mengikuti proses seleksi yang ditetapkan perusahaan.
+                    </span>
+                </label>
+            </div>
+
+            <!-- Pesan Error / Status -->
+            <div id="statusBox" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+
+            <!-- Tombol Kirim -->
+            <button type="submit" id="submitBtn"
+                class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold py-4 px-6 rounded-2xl shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2 text-base">
+                <span>Kirim Pendaftaran</span>
+            </button>
+        </form>
+
+        <!-- Tampilan Sukses -->
+        <div id="successView" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center fade-in">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                ✓
+            </div>
+            <h2 class="text-2xl font-bold text-slate-900 mb-2">Pendaftaran Berhasil Dikirim!</h2>
+            <p class="text-slate-600 text-sm max-w-md mx-auto mb-4 leading-relaxed">
+                Terima kasih telah mendaftar sebagai <strong>Host Live Streaming</strong>. Simpan nomor registrasi Anda di bawah ini:
+            </p>
+
+            <!-- Nomor Registrasi -->
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl px-5 py-3 inline-block mb-5">
+                <p class="text-xs text-indigo-600 font-medium uppercase tracking-wider">Nomor Registrasi</p>
+                <p id="regNumberDisplay" class="text-xl font-bold text-indigo-900 tracking-wide mt-0.5">-</p>
+            </div>
+
+            <!-- Pengingat Video (Muncul jika link video kosong) -->
+            <div id="videoReminderBox" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-4 text-left text-sm text-amber-900 max-w-md mx-auto mb-6 leading-relaxed">
+                <p class="font-bold mb-1">⚠️ Pengingat Video Perkenalan!</p>
+                <p>Anda belum mencantumkan link video perkenalan/simulasi. Mohon segera kirimkan video Anda <strong>maksimal 24 jam dari sekarang</strong>.</p>
+                <p class="mt-2 font-semibold text-amber-950">Batas waktu: <span id="deadlineDisplay">-</span></p>
+            </div>
+
+            <!-- Tombol Konfirmasi WA -->
+            <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+                <a id="waConfirmBtn" href="#" target="_blank" rel="noopener noreferrer"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-xl text-sm shadow-sm transition">
+                    <span>Konfirmasi via WhatsApp</span>
+                </a>
+                <button onclick="location.reload()" class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium py-3 px-6 rounded-xl text-sm transition">
+                    Isi Formulir Baru
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
+        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwVCbMMOzqDDs96mVukPu13Nnh6IyUc-kXCurVNyD-anl_3NYZySOn2Y9wcQe57ajmW1Q/exec";
+
+        // Tampilkan/sembunyikan pertanyaan kondisional No. 8 (Detail Pekerjaan Lain)
+        document.querySelectorAll('input[name="pekerjaanLain"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const wrapper = document.getElementById('detailPekerjaanWrapper');
+                if (e.target.value === 'Ya') {
+                    wrapper.classList.remove('hidden');
+                } else {
+                    wrapper.classList.add('hidden');
+                    document.getElementById('detailPekerjaan').value = '';
+                }
+            });
+        });
+
+        // Tampilkan/sembunyikan pertanyaan kondisional No. 11 (Platform Live & Nama Akun)
+        document.querySelectorAll('input[name="pernahHost"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const wrapper = document.getElementById('platformWrapper');
+                const namaAkunInput = document.getElementById('namaAkun');
+                if (e.target.value === 'Ya') {
+                    wrapper.classList.remove('hidden');
+                    namaAkunInput.required = true;
+                } else {
+                    wrapper.classList.add('hidden');
+                    namaAkunInput.required = false;
+                    document.querySelectorAll('input[name="platform"]').forEach(cb => cb.checked = false);
+                    namaAkunInput.value = '';
+                }
+            });
+        });
+
+        // Tampilkan/sembunyikan pertanyaan kondisional Penyakit Bawaan
+        document.querySelectorAll('input[name="penyakitBawaan"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const wrapper = document.getElementById('detailPenyakitWrapper');
+                const detailPenyakitInput = document.getElementById('detailPenyakit');
+                if (e.target.value === 'Ada') {
+                    wrapper.classList.remove('hidden');
+                    detailPenyakitInput.required = true;
+                } else {
+                    wrapper.classList.add('hidden');
+                    detailPenyakitInput.required = false;
+                    detailPenyakitInput.value = '';
+                }
+            });
+        });
+
+        // Helper: Buat Nomor Registrasi unik (Format: HLS-YYYYMMDD-XXXX)
+        function generateRegNumber() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            const rand = Math.floor(1000 + Math.random() * 9000);
+            return `HLS-${y}${m}${d}-${rand}`;
+        }
+
+        // Helper: Format tanggal & jam deadline 24 jam ke depan
+        function getDeadlineText() {
+            const deadline = new Date(Date.now() + 24 * 60 * 60 * 1000);
+            return deadline.toLocaleDateString('id-ID', {
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+            }) + ' pukul ' + deadline.toLocaleTimeString('id-ID', {
+                hour: '2-digit', minute: '2-digit'
+            }).replace('.', ':') + ' WIB';
+        }
+
+        // Helper: Ubah file menjadi Base64 agar bisa dikirim ke Google Apps Script
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result.split(',')[1]);
+                reader.onerror = error => reject(error);
+            });
+        }
+
+        // Helper: Tampilkan pesan status/error
+        function showStatus(message, isError = true) {
+            const box = document.getElementById('statusBox');
+            box.textContent = message;
+            box.className = isError
+                ? 'rounded-xl p-4 text-sm font-medium bg-rose-50 text-rose-700 border border-rose-200'
+                : 'rounded-xl p-4 text-sm font-medium bg-indigo-50 text-indigo-700 border border-indigo-200';
+            box.classList.remove('hidden');
+        }
+
+        // Handle Submit Form
+        document.getElementById('applicationForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            const statusBox = document.getElementById('statusBox');
+            statusBox.classList.add('hidden');
+
+            // Validasi URL GAS sudah diganti
+            if (GAS_WEB_APP_URL.includes("TEMPEL_URL_WEB_APP_GAS")) {
+                showStatus("Perhatian: URL Google Apps Script (GAS_WEB_APP_URL) belum diatur di dalam kode HTML.");
+                return;
+            }
+
+            // Validasi anti-jawaban asal
+            const namaVal = document.getElementById('nama').value.trim();
+            if (namaVal.length < 3) {
+                showStatus("Mohon isi Nama Lengkap dengan benar (minimal 3 karakter).");
+                return;
+            }
+
+            const waVal = document.getElementById('whatsapp').value.replace(/\D/g, '');
+            if (waVal.length < 10 || (!waVal.startsWith('08') && !waVal.startsWith('62'))) {
+                showStatus("Mohon masukkan Nomor WhatsApp aktif yang valid (contoh: 081234567890).");
+                return;
+            }
+
+            // Validasi wajib No. 10 (Jika "Ya", minimal 1 platform & nama akun wajib diisi)
+            const pernahHostVal = document.querySelector('input[name="pernahHost"]:checked')?.value;
+            if (pernahHostVal === 'Ya') {
+                const checkedPlatforms = document.querySelectorAll('input[name="platform"]:checked').length;
+                if (checkedPlatforms === 0) {
+                    showStatus("Pertanyaan No. 11: Mohon pilih minimal satu platform live streaming yang pernah Anda gunakan.");
+                    return;
+                }
+                const namaAkunVal = document.getElementById('namaAkun').value.trim();
+                if (namaAkunVal.length < 3) {
+                    showStatus("Pertanyaan No. 11: Mohon isi Nama Akun / Username Host Live Anda dengan benar (minimal 3 karakter).");
+                    return;
+                }
+            }
+
+            // Validasi wajib No. 19 (Jika "Ada", nama penyakit bawaan wajib diisi)
+            const penyakitVal = document.querySelector('input[name="penyakitBawaan"]:checked')?.value;
+            if (penyakitVal === 'Ada') {
+                const detailPenyakitVal = document.getElementById('detailPenyakit').value.trim();
+                if (detailPenyakitVal.length < 3) {
+                    showStatus("Pertanyaan No. 19: Mohon sebutkan nama penyakit bawaan Anda dengan jelas (minimal 3 karakter).");
+                    return;
+                }
+            }
+
+            // Validasi file CV (maksimal 5 MB)
+            const fileInput = document.getElementById('cvFile');
+            const file = fileInput.files[0];
+            if (!file) {
+                showStatus("Mohon unggah file CV terbaru Anda.");
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                showStatus("Ukuran file CV terlalu besar. Maksimal 5 MB.");
+                return;
+            }
+
+            // Ubah tombol menjadi loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg><span>Mengirim data & CV...</span>`;
+
+            try {
+                // Ambil nilai checkbox platform
+                const platforms = Array.from(document.querySelectorAll('input[name="platform"]:checked'))
+                    .map(cb => cb.value)
+                    .join(', ');
+
+                // Convert CV ke Base64
+                const cvBase64 = await fileToBase64(file);
+
+                // Buat nomor registrasi
+                const noRegistrasi = generateRegNumber();
+                const namaLengkap = document.getElementById('nama').value.trim();
+                const linkVideoVal = document.getElementById('linkVideo').value.trim();
+
+                // Susun data JSON untuk dikirim ke GAS
+                const formData = {
+                    noRegistrasi: noRegistrasi,
+                    nama: namaLengkap,
+                    usia: document.getElementById('usia').value,
+                    domisili: document.getElementById('domisili').value.trim(),
+                    whatsapp: document.getElementById('whatsapp').value.trim(),
+                    pendidikan: document.querySelector('input[name="pendidikan"]:checked')?.value || '',
+                    status: document.getElementById('status').value,
+                    pekerjaanLain: document.querySelector('input[name="pekerjaanLain"]:checked')?.value || '',
+                    detailPekerjaan: document.getElementById('detailPekerjaan').value.trim() || '-',
+                    rencanaPergi: document.querySelector('input[name="rencanaPergi"]:checked')?.value || '',
+                    pernahHost: document.querySelector('input[name="pernahHost"]:checked')?.value || '',
+                    platform: platforms || '-',
+                    namaAkun: document.getElementById('namaAkun').value.trim() || '-',
+                    percayaDiri: document.querySelector('input[name="percayaDiri"]:checked')?.value || '',
+                    mampuPromosi: document.querySelector('input[name="mampuPromosi"]:checked')?.value || '',
+                    pengalamanSales: document.querySelector('input[name="pengalamanSales"]:checked')?.value || '',
+                    bersediaShift: document.querySelector('input[name="bersediaShift"]:checked')?.value || '',
+                    bersediaOnsite: document.querySelector('input[name="bersediaOnsite"]:checked')?.value || '',
+                    mulaiKerja: document.querySelector('input[name="mulaiKerja"]:checked')?.value || '',
+                    kondisiKesehatan: document.querySelector('input[name="kondisiKesehatan"]:checked')?.value || '',
+                    penyakitBawaan: document.querySelector('input[name="penyakitBawaan"]:checked')?.value || '',
+                    detailPenyakit: document.getElementById('detailPenyakit').value.trim() || '-',
+                    linkVideo: linkVideoVal || '-',
+                    alasanTertarik: document.getElementById('alasanTertarik').value.trim(),
+                    sumberInfo: document.getElementById('sumberInfo').value.trim(),
+                    persetujuan: document.getElementById('persetujuan').checked ? 'Ya, Setuju' : 'Tidak',
+                    // Data File CV
+                    cvFileName: file.name,
+                    cvMimeType: file.type || 'application/octet-stream',
+                    cvBase64: cvBase64
+                };
+
+                // Kirim ke Google Apps Script menggunakan text/plain agar bebas kendala CORS
+                const response = await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    // Tampilkan Nomor Registrasi
+                    document.getElementById('regNumberDisplay').textContent = noRegistrasi;
+
+                    // Siapkan pesan WhatsApp otomatis
+                    let waMessage = `Halo Admin, saya sudah mengirim formulir pendaftaran *Host Live Streaming*.\n\n*No. Registrasi:* ${noRegistrasi}\n*Nama:* ${namaLengkap}`;
+
+                    // Cek apakah link video kosong -> tampilkan pengingat & deadline 24 jam
+                    if (!linkVideoVal) {
+                        const deadlineText = getDeadlineText();
+                        document.getElementById('deadlineDisplay').textContent = deadlineText;
+                        document.getElementById('videoReminderBox').classList.remove('hidden');
+                        waMessage += `\n*Status Video:* Belum dilampirkan (akan dikirim sebelum ${deadlineText})`;
+                    } else {
+                        waMessage += `\n*Link Video:* ${linkVideoVal}`;
+                    }
+
+                    // Set link tombol WA ke 085722948500
+                    document.getElementById('waConfirmBtn').href = `https://wa.me/6285722948500?text=${encodeURIComponent(waMessage)}`;
+
+                    // Tampilkan layar sukses
+                    document.getElementById('applicationForm').classList.add('hidden');
+                    document.getElementById('successView').classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    throw new Error(result.message || 'Gagal menyimpan data.');
+                }
+
+            } catch (error) {
+                console.error(error);
+                showStatus("Terjadi kesalahan saat mengirim pendaftaran. Silakan coba lagi. (" + error.message + ")");
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<span>Kirim Pendaftaran</span>`;
+            }
+        });
+    </script>
+</body>
+</html>
